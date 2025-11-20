@@ -1,0 +1,78 @@
+databases:
+  # PostgreSQL Database - Starter plan recommended for 500k records
+  - name: product-db
+    plan: starter
+    databaseName: product_importer
+    user: product_user
+
+services:
+  # Redis for Celery broker and result backend
+  - type: redis
+    name: celery-redis
+    plan: starter
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
+
+  # FastAPI Web Service (API, CRUD operations, file uploads)
+  - type: web
+    name: product-importer-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: product-db
+          property: connectionString
+      - key: CELERY_BROKER_URL
+        fromService:
+          type: redis
+          name: celery-redis
+          property: connectionString
+      - key: CELERY_RESULT_BACKEND
+        fromService:
+          type: redis
+          name: celery-redis
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: celery-redis
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: https://your-frontend-site.onrender.com
+      - key: UPLOAD_DIR
+        value: /tmp/uploads
+
+  # Celery Worker Service (Background CSV processing and webhook triggers)
+  - type: worker
+    name: celery-worker
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    dockerCommand: celery -A app.tasks.celery_app worker --loglevel=info --concurrency=4
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: product-db
+          property: connectionString
+      - key: CELERY_BROKER_URL
+        fromService:
+          type: redis
+          name: celery-redis
+          property: connectionString
+      - key: CELERY_RESULT_BACKEND
+        fromService:
+          type: redis
+          name: celery-redis
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: celery-redis
+          property: connectionString
+      - key: UPLOAD_DIR
+        value: /tmp/uploads

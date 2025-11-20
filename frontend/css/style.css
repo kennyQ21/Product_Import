@@ -1,0 +1,84 @@
+/* Custom Styles for Product Importer */
+
+body {
+    background-color: #f8f9fa;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: none;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.table {
+    background-color: #fff;
+}
+
+.badge {
+    padding: 0.35em 0.65em;
+}
+
+#progressSection {
+    display: none;
+}
+
+#uploadAlert {
+    display: none;
+}
+
+.progress {
+    height: 25px;
+}
+
+#progressBar {
+    width: 0%;
+}
+
+/* Loading spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Responsive table */
+.table-responsive {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+/* Action buttons */
+.btn-group-sm > .btn, .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* Status indicator */
+#api-status i {
+    font-size: 0.75rem;
+}
+
+/* Modal */
+.modal-header {
+    background-color: #f8f9fa;
+}
+
+/* Pagination */
+.pagination {
+    margin-bottom: 0;
+}
+
+/* Truncate long text */
+.text-truncate-custom {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
